@@ -70,12 +70,12 @@ export default function Hero() {
               </Link>
 
               <Link
-                href="/Oselumese%20Agbonrofo%20resume.pdf"
+                href="/cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-[0.95rem] border border-border/85 bg-card/80 px-5 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-primary/45 hover:text-primary"
               >
-                View Resume
+                View CV
                 <Download size={17} />
               </Link>
             </div>
