@@ -44,48 +44,48 @@
     --font-body-stack: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', sans-serif;
     --font-mono-stack: 'Menlo', 'Consolas', 'Liberation Mono', monospace;
 
-    --background: 210 100% 99%;
-    --foreground: 218 44% 13%;
-    --card: 0 0% 100%;
-    --card-foreground: 218 44% 13%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 218 44% 13%;
-    --primary: 214 88% 46%;
+    --background: 40 20% 99%;
+    --foreground: 220 20% 14%;
+    --card: 40 20% 98%;
+    --card-foreground: 220 20% 14%;
+    --popover: 40 20% 99%;
+    --popover-foreground: 220 20% 14%;
+    --primary: 215 65% 36%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 90% 96%;
-    --secondary-foreground: 218 37% 20%;
-    --muted: 212 62% 95%;
-    --muted-foreground: 216 18% 37%;
-    --accent: 206 88% 44%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 220 20% 18%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 215 65% 30%;
     --accent-foreground: 0 0% 100%;
     --destructive: 3 73% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 48% 87%;
-    --input: 214 48% 87%;
-    --ring: 214 88% 46%;
-    --radius: 0.95rem;
+    --border: 220 14% 88%;
+    --input: 220 14% 84%;
+    --ring: 215 65% 36%;
+    --radius: 0.5rem;
   }
 
   [data-theme='dark'] {
-    --background: 220 40% 9%;
-    --foreground: 210 36% 95%;
-    --card: 220 34% 12%;
-    --card-foreground: 210 36% 95%;
-    --popover: 220 34% 12%;
-    --popover-foreground: 210 36% 95%;
-    --primary: 203 96% 61%;
-    --primary-foreground: 221 39% 10%;
-    --secondary: 218 26% 18%;
-    --secondary-foreground: 210 40% 92%;
-    --muted: 218 24% 21%;
-    --muted-foreground: 214 22% 70%;
-    --accent: 212 84% 58%;
-    --accent-foreground: 220 30% 10%;
-    --destructive: 3 72% 46%;
+    --background: 220 18% 10%;
+    --foreground: 210 20% 92%;
+    --card: 220 18% 13%;
+    --card-foreground: 210 20% 92%;
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 20% 92%;
+    --primary: 210 80% 68%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 220 14% 18%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 220 14% 16%;
+    --muted-foreground: 215 12% 66%;
+    --accent: 210 80% 74%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 3 72% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 217 22% 31%;
-    --input: 217 22% 31%;
-    --ring: 203 96% 61%;
+    --border: 220 14% 22%;
+    --input: 220 14% 24%;
+    --ring: 210 80% 68%;
   }
 
   * {
@@ -100,7 +100,11 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body-stack), sans-serif;
     min-height: 100vh;
-    transition: background-color 240ms ease, color 240ms ease;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 
   :where(a[href], button, input, textarea, select, [role='button']) {
@@ -108,58 +112,21 @@
   }
 
   ::selection {
-    background-color: hsl(var(--primary) / 0.25);
+    background-color: hsl(var(--primary) / 0.2);
     color: hsl(var(--foreground));
   }
 }
 
-@layer components {
-  .grain-panel {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .grain-panel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.08;
-    background-color: hsl(var(--primary) / 0.16);
-  }
+@utility academic-container {
+  @apply mx-auto w-full max-w-[740px] px-5 sm:px-6;
 }
 
-@utility container-wide {
-  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
-}
-
-@utility overline {
-  @apply inline-flex items-center gap-3 text-[0.69rem] font-semibold uppercase tracking-[0.33em] text-primary;
-}
-
-@utility section-title {
-  @apply font-display text-4xl leading-[0.95] tracking-tight md:text-6xl;
-}
-
-@utility section-subtitle {
-  @apply max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg;
-}
-
-@utility section-shell {
-  @apply relative py-20 md:py-28;
-}
-
-@utility blueprint-card {
-  @apply rounded-[1.35rem] border border-border/80 bg-card/85 backdrop-blur-sm;
-}
-
-@utility story-link {
-  @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-[0.24em] text-primary transition-colors hover:text-accent;
+@utility academic-link {
+  @apply text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary;
 }
 
 @utility form-field {
-  @apply w-full rounded-[0.95rem] border border-border/85 bg-background/90 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/75 focus:border-primary/70 focus:ring-2 focus:ring-primary/35 md:text-sm disabled:cursor-not-allowed disabled:opacity-60;
+  @apply w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground/75 focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/25 md:text-sm disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 @utility text-balance {

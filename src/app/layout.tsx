@@ -7,8 +7,9 @@ import { AccessibilityProvider, SkipLink } from '@/components/accessibility';
 import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
-  title: 'Oselumese Agbonrofo | Product Manager & Data Scientist',
-  description: 'Portfolio of a Data Scientist focused on impactful insights and engineering excellence.',
+  title: 'Oselumese Agbonrofo',
+  description:
+    'Academic homepage of Oselumese Agbonrofo — efficient AI, audio signal processing, and low-resource NLP.',
   icons: {
     icon: '/favicon.svg',
   },
@@ -31,7 +32,7 @@ export default function RootLayout({
           <AccessibilityProvider>
             <SkipLink />
             <Header />
-            <main id="main-content" className="pt-20 md:pt-24">
+            <main id="main-content">
               {children}
               <Analytics />
             </main>
